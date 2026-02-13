@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Caveat+Brush&family=Creepster&family=Finger+Paint&family=Honk:MORF@15&family=Macondo&family=Mountains+of+Christmas:wght@400;700&family=Rock+Salt&family=Rubik+Glitch&family=Schoolbell&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  overflow-x: hidden;
+  color: white;
+  text-align: center;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+.contenido {
+  animation: fadeIn 2s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+#nombre {
+  display: inline-block;
+  min-width: 200px; /* ajusta si tu nombre es más largo */
+  text-align: center;
+  transition: opacity 0.2s ease;
+    font-size: 1em; /* hereda del h1 */
+  line-height: 1;
+}
+
+/* NEON */
+.neon {
+  font-family: "Finger Paint", sans-serif;
+    font-weight: 400;
+    
+  font-style: normal;
+  margin-top: 60px;
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: #fff;
+  text-shadow:
+    0 0 10px #a50303,
+    0 0 20px #ff0000,
+    0 0 40px #ff0000,
+    0 0 80px #ff0000;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+/* CONTENEDOR */
+.contenedor {
+ display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* CARTA 3D */
+.carta {
+  width: 90%;
+  max-width: 700px;
+  height: auto;
+  aspect-ratio: 5 / 3; /* mantiene proporción sin romper en móvil */
+
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+
+  margin: 0 auto; 
+}
+
+.carta.abierta {
+  transform: rotateY(180deg);
+}
+
+.cara {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+    border: 7px solid rgba(0,0,0,0.1);
+}
+
+.frente {
+  background: linear-gradient(45deg, #ff2e6e, #ff6fa3);
+  font-size: 4rem;
+}
+
+.interior {
+  background: #f5e6cc;
+  color: #ff2e6e;
+  transform: rotateY(180deg);
+    /* Gradiente sutil para profundidad */
+  background-image: 
+    radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+    linear-gradient(145deg, #f5e6cc, #e8d3b0);
+
+  background-size: 4px 4px, 6px 6px, 100% 100%;
+  background-position: 0 0, 2px 2px, 0 0;
+
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.2),
+    inset 0 0 40px rgba(0,0,0,0.1);
+
+  color: #4a3b2a;
+  font-family: "Caveat Brush", serif;
+  line-height: 1.6;
+}
+
+.interior h2 {
+  margin-bottom: 15px;
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+}
+
+.interior p {
+  margin-bottom: 20px;
+  font-size: clamp(0.9rem, 4vw, 1.1rem);
+}
+
+/* BOTONES */
+.botones {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  font-family: "Caveat Brush", serif;
+  border: none;
+  cursor: pointer
+}
+
+.learn-more{
+    touch-action: manipulation;
+font-weight: 600;
+ color: #382b22;
+ text-transform: uppercase;
+ padding: 1.25em 2em;
+ background: #fff0f0;
+ border: 2px solid #b18597;
+ border-radius: 0.75em;
+ -webkit-transform-style: preserve-3d;
+ transform-style: preserve-3d;
+ -webkit-transition: background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1);
+ transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1);
+}
+.learn-more::before {
+ position: absolute;
+ content: '';
+ width: 100%;
+ height: 100%;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background: #f9c4d2;
+ border-radius: inherit;
+ -webkit-box-shadow: 0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+ box-shadow: 0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+ -webkit-transform: translate3d(0, 0.75em, -1em);
+ transform: translate3d(0, 0.75em, -1em);
+ transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+}
+
+.learn-more:hover {
+ background: #ffe9e9;
+ -webkit-transform: translate(0, 0.25em);
+ transform: translate(0, 0.25em);
+}
+
+.learn-more:hover::before {
+ -webkit-box-shadow: 0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+ box-shadow: 0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+ -webkit-transform: translate3d(0, 0.5em, -1em);
+ transform: translate3d(0, 0.5em, -1em);
+}
+
+.learn-more:active {
+ background: #ffe9e9;
+ -webkit-transform: translate(0em, 0.75em);
+ transform: translate(0em, 0.75em);
+}
+
+.learn-more:active::before {
+ -webkit-box-shadow: 0 0 0 2px #b18597, 0 0 #ffe3e2;
+ box-shadow: 0 0 0 2px #b18597, 0 0 #ffe3e2;
+ -webkit-transform: translate3d(0, 0, -1em);
+ transform: translate3d(0, 0, -1em);
+}
+
+
+
+.firma {
+  margin-top: 25px;
+  text-align: left;
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+
+
+/* MUCHOS CORAZONES */
+.corazon {
+  position: fixed;
+  animation: flotar 8s linear infinite;
+}
+
+@keyframes flotar {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+/* MÓVIL */
+@media (max-width: 480px) {
+  .carta {
+    height: 350px;
+  }
+}
+
+/* EXPLOSIÓN */
+.explosion-corazon {
+  position: fixed;
+  font-size: 25px;
+  pointer-events: none;
+  animation: explotar 1.2s ease-out forwards;
+}
+
+@keyframes explotar {
+  to {
+    transform: translate(var(--x), var(--y)) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* MARGARITAS */
+.margarita {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  animation: caerMargarita linear forwards;
+}
+
+@keyframes caerMargarita {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.carta.fadeOut {
+  animation: desaparecer 1s forwards;
+}
+
+@keyframes desaparecer {
+  to {
+    opacity: 0;
+    transform: scale(1.2) rotateY(180deg);
+  }
+}
+
+#nombre {
+  transition: all 0.3s ease;
+}
