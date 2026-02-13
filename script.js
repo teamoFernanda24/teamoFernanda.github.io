@@ -53,55 +53,10 @@ function crearCorazon() {
 }
 
 // Ahora MUCHOS más corazones
-setInterval(crearCorazon, 150);
+setInterval(crearCorazon, 850);
 
 
-// GALAXIA
-const canvas = document.getElementById("galaxia");
-const ctx = canvas.getContext("2d");
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-let stars = [];
-
-for (let i = 0; i < 400; i++) {
-  stars.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    size: Math.random() * 2,
-    speed: Math.random() * 0.5
-  });
-}
-
-function animateStars() {
-  ctx.fillStyle = "rgba(0,0,25,0.5)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = "white";
-
-  stars.forEach(star => {
-    ctx.beginPath();
-    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-    ctx.fill();
-
-    star.y += star.speed;
-
-    if (star.y > canvas.height) {
-      star.y = 0;
-      star.x = Math.random() * canvas.width;
-    }
-  });
-
-  requestAnimationFrame(animateStars);
-}
-
-animateStars();
-
-window.addEventListener("resize", () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-});
 
 // BOTÓN SI QUIERO
 const btnSi = document.querySelector(".si");
@@ -133,7 +88,7 @@ btnSi.addEventListener("click", () => {
 }
 
   // MENSAJE FINAL
-  alert("Sabía que dirías que sí ❤️");
+  alert("Sabía que dirías que sí, Sabado 14 de Febrero 8pm❤️ ");
 });
 
 
@@ -153,7 +108,7 @@ function crearMargarita() {
 }
 
 // Lluvia continua más elegante
-setInterval(crearMargarita, 900);
+setInterval(crearMargarita, 1000);
 
 //NOMBRE 
 const nombre = document.getElementById("nombre");
@@ -173,4 +128,5 @@ let indice = 0;
 setInterval(() => {
   nombre.style.fontFamily = fuentes[indice];
   indice = (indice + 1) % fuentes.length;
-}, 450);
+}, 500);
+

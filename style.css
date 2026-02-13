@@ -2,23 +2,28 @@
 
 body {
   font-family: 'Poppins', sans-serif;
-  background: black;
   overflow-x: hidden;
-  color: white;
   text-align: center;
 }
 
-canvas {
+
+#fondo {
   position: fixed;
   top: 0;
   left: 0;
+  width: 100%;
+  height: 100vh;
   z-index: -1;
 }
+
 
 /* ANIMACIÓN DE ENTRADA */
 .contenido {
   animation: fadeIn 2s ease forwards;
   opacity: 0;
+    position: relative;
+  z-index: 1;
+
 }
 
 @keyframes fadeIn {
@@ -26,19 +31,13 @@ canvas {
 }
 #nombre {
   display: inline-block;
-  min-width: 200px; /* ajusta si tu nombre es más largo */
-  text-align: center;
-  transition: opacity 0.2s ease;
-    font-size: 1em; /* hereda del h1 */
+  min-width: 280px;
   line-height: 1;
 }
 
 /* NEON */
 .neon {
-  font-family: "Finger Paint", sans-serif;
-    font-weight: 400;
-    
-  font-style: normal;
+ font-family: "Finger Paint", sans-serif;
   margin-top: 60px;
   font-size: clamp(3rem, 8vw, 5rem);
   color: #fff;
@@ -48,6 +47,8 @@ canvas {
     0 0 40px #ff0000,
     0 0 80px #ff0000;
   animation: glow 1.5s infinite alternate;
+
+  min-height: 1.4em; /* 🔥 clave */
 }
 
 @keyframes glow {
@@ -57,25 +58,21 @@ canvas {
 
 /* CONTENEDOR */
 .contenedor {
- display: flex;
+  display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  overflow-x: hidden;
 }
 
 /* CARTA 3D */
 .carta {
   width: 90%;
-  max-width: 700px;
-  height: auto;
-  aspect-ratio: 5 / 3; /* mantiene proporción sin romper en móvil */
-
+  max-width: 600px;
+  aspect-ratio: 5 / 3;
   position: relative;
   transform-style: preserve-3d;
   transition: transform 1s;
-
-  margin: 0 auto; 
+  margin: 70px auto;
 }
 
 .carta.abierta {
@@ -233,12 +230,6 @@ font-weight: 600;
   }
 }
 
-/* MÓVIL */
-@media (max-width: 480px) {
-  .carta {
-    height: 350px;
-  }
-}
 
 /* EXPLOSIÓN */
 .explosion-corazon {
