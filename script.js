@@ -153,7 +153,7 @@ function crearMargarita() {
 }
 
 // Lluvia continua más elegante
-setInterval(crearMargarita, 500);
+setInterval(crearMargarita, 900);
 
 //NOMBRE 
 const nombre = document.getElementById("nombre");
